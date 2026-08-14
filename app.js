@@ -157,7 +157,6 @@ function renderTasks() {
         completedSection.style.display = 'block';
     }
 
-    // 1. Render Ongoing Tasks
     if (ongoingTasks.length === 0) {
         ongoingList.innerHTML = `<div class="px-6 py-6 text-center text-sm text-gray-400">No ongoing tasks found.</div>`;
     } else {
@@ -187,7 +186,6 @@ function renderTasks() {
         });
     }
 
-    // 2. Render Overdue Tasks
     if (overdueTasks.length === 0) {
         overdueList.innerHTML = `<div class="px-6 py-6 text-center text-sm text-gray-400">No overdue tasks found.</div>`;
     } else {
@@ -217,7 +215,6 @@ function renderTasks() {
         });
     }
 
-    // 3. Render Completed Tasks
     if (completedTasks.length === 0) {
         completedList.innerHTML = `<div class="px-6 py-6 text-center text-sm text-gray-400">No completed tasks found.</div>`;
     } else {
@@ -347,7 +344,6 @@ modal.addEventListener('click', (e) => {
     }
 });
 
-// Handle Form Submission with Loading State & "New Task added" Message
 taskForm.addEventListener('submit', (e) => {
     e.preventDefault();
 
@@ -393,7 +389,6 @@ taskForm.addEventListener('submit', (e) => {
     }, 1200);
 });
 
-// Search event listener to filter tasks dynamically as the user types
 if (searchInput) {
     searchInput.addEventListener('input', () => {
         renderTasks();
