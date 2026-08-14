@@ -106,6 +106,7 @@ const taskForm = document.getElementById('task-form');
 const taskNameInput = document.getElementById('task-name-input');
 const taskDescInput = document.getElementById('task-desc-input');
 const taskDateInput = document.getElementById('task-date-input');
+const searchInput = document.getElementById('search-input');
 
 let currentFilter = 'all';
 let editingTaskId = null; 
@@ -126,10 +127,17 @@ function renderTasks() {
     completedList.innerHTML = '';
 
     const now = new Date();
+    const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
 
-    const overdueTasks = tasks.filter(task => !task.completed && new Date(task.date) < now);
-    const ongoingTasks = tasks.filter(task => !task.completed && new Date(task.date) >= now);
-    const completedTasks = tasks.filter(task => task.completed);
+    const searchableTasks = tasks.filter(task => {
+        const matchesName = task.name.toLowerCase().includes(query);
+        const matchesDesc = task.description && task.description.toLowerCase().includes(query);
+        return matchesName || matchesDesc;
+    });
+
+    const overdueTasks = searchableTasks.filter(task => !task.completed && new Date(task.date) < now);
+    const ongoingTasks = searchableTasks.filter(task => !task.completed && new Date(task.date) >= now);
+    const completedTasks = searchableTasks.filter(task => task.completed);
 
     if (currentFilter === 'ongoing') {
         ongoingSection.style.display = 'block';
@@ -151,7 +159,7 @@ function renderTasks() {
 
     // 1. Render Ongoing Tasks
     if (ongoingTasks.length === 0) {
-        ongoingList.innerHTML = `<div class="px-6 py-6 text-center text-sm text-gray-400">No ongoing tasks.</div>`;
+        ongoingList.innerHTML = `<div class="px-6 py-6 text-center text-sm text-gray-400">No ongoing tasks found.</div>`;
     } else {
         ongoingTasks.forEach(task => {
             const taskDate = new Date(task.date);
@@ -181,7 +189,7 @@ function renderTasks() {
 
     // 2. Render Overdue Tasks
     if (overdueTasks.length === 0) {
-        overdueList.innerHTML = `<div class="px-6 py-6 text-center text-sm text-gray-400">No overdue tasks.</div>`;
+        overdueList.innerHTML = `<div class="px-6 py-6 text-center text-sm text-gray-400">No overdue tasks found.</div>`;
     } else {
         overdueTasks.forEach(task => {
             const taskDate = new Date(task.date);
@@ -211,7 +219,7 @@ function renderTasks() {
 
     // 3. Render Completed Tasks
     if (completedTasks.length === 0) {
-        completedList.innerHTML = `<div class="px-6 py-6 text-center text-sm text-gray-400">No completed tasks.</div>`;
+        completedList.innerHTML = `<div class="px-6 py-6 text-center text-sm text-gray-400">No completed tasks found.</div>`;
     } else {
         completedTasks.forEach(task => {
             const taskDate = new Date(task.date);
@@ -384,6 +392,13 @@ taskForm.addEventListener('submit', (e) => {
 
     }, 1200);
 });
+
+// Search event listener to filter tasks dynamically as the user types
+if (searchInput) {
+    searchInput.addEventListener('input', () => {
+        renderTasks();
+    });
+}
 
 filterButtons.forEach(btn => {
     btn.addEventListener('click', (e) => {
