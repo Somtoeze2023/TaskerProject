@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasker - Task Management App</title>
+    <link href="./output.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased relative">
+
+    <!-- App Wrapper -->
+    <div class="flex min-h-screen">
+
+        <aside class="w-64 bg-white border-r border-gray-200 hidden md:flex flex-col">
+
+            <div class="p-6 flex items-center gap-3">
+                <div class="bg-blue-600 text-white p-2 rounded-lg flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <span class="font-bold text-xl tracking-tight">Tasker</span>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="px-4 space-y-1">
+                <a href="#" class="flex items-center gap-3 px-4 py-2.5 bg-blue-50 text-blue-700 font-medium rounded-lg text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                    </svg>
+                    Tasks
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 flex flex-col min-w-0">
+            
+            <!-- Top Header Bar -->
+            <header class="bg-white border-b border-gray-200 px-8 py-4 flex items-center justify-between">
+                <!-- Search Bar -->
+                <div class="relative w-96">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </span>
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        placeholder="Search tasks..." 
+                        class="w-full bg-gray-50 border border-gray-200 rounded-lg pl-10 pr-4 py-2 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition-colors"
+                    >
+                </div>
+
+                <!-- New Task Button -->
+                <button 
+                    id="open-modal-btn" 
+                    class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-lg shadow-sm transition-colors flex items-center gap-2 cursor-pointer"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                    New Task
+                </button>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="p-8 max-w-6xl w-full mx-auto flex-1">
+                
+                <!-- Page Title & Subtitle -->
+                <div class="mb-6">
+                    <h1 class="text-2xl font-bold text-gray-900">Tasks</h1>
+                    <p class="text-sm text-gray-500 mt-1">Everything you're working on, in one list.</p>
+                </div>
+
+                <!-- Tab Status -->
+                <div class="flex items-center gap-6 border-b border-gray-200 mb-6 text-sm">
+                    <button class="filter-btn pb-3 border-b-2 border-blue-600 text-blue-600 font-medium flex items-center gap-2 cursor-pointer" data-filter="all">
+                        All <span id="count-all" class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full text-xs">0</span>
+                    </button>
+                    <button class="filter-btn pb-3 border-b-2 border-transparent text-gray-500 hover:text-gray-900 font-medium flex items-center gap-2 cursor-pointer" data-filter="ongoing">
+                        Ongoing <span id="count-ongoing" class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full text-xs">0</span>
+                    </button>
+                    <button class="filter-btn pb-3 border-b-2 border-transparent text-gray-500 hover:text-gray-900 font-medium flex items-center gap-2 cursor-pointer" data-filter="overdue">
+                        Overdue <span id="count-overdue" class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full text-xs">0</span>
+                    </button>
+                    <button class="filter-btn pb-3 border-b-2 border-transparent text-gray-500 hover:text-gray-900 font-medium flex items-center gap-2 cursor-pointer" data-filter="completed">
+                        Completed <span id="count-completed" class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full text-xs">0</span>
+                    </button>
+                </div>
+
+                <!-- Task List Sections -->
+                <div class="space-y-6">
+                    <!-- Ongoing Section -->
+                    <div id="ongoing-section" class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+                        <div class="px-6 py-3 bg-gray-50 border-b border-gray-200 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                            Ongoing Tasks
+                        </div>
+                        <div id="ongoing-task-list" class="divide-y divide-gray-100">
+                            <!-- Ongoing tasks will inject here -->
+                        </div>
+                    </div>
+
+                    <!-- Overdue Section -->
+                    <div id="overdue-section" class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+                        <div class="px-6 py-3 bg-gray-50 border-b border-gray-200 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                            Overdue Tasks
+                        </div>
+                        <div id="overdue-task-list" class="divide-y divide-gray-100">
+                            <!-- Overdue tasks will inject here -->
+                        </div>
+                    </div>
+
+                    <!-- Completed Section -->
+                    <div id="completed-section" class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+                        <div class="px-6 py-3 bg-gray-50 border-b border-gray-200 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                            Completed Tasks
+                        </div>
+                        <div id="completed-task-list" class="divide-y divide-gray-100">
+                            <!-- Completed tasks will inject here -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- New Task Modal Overlay -->
+    <div id="task-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); z-index: 1000; align-items: center; justify-content: center;">
+        <div style="background: white; width: 100%; max-width: 550px; padding: 35px; border-radius: 24px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); margin: 20px;">
+            
+            <!-- Form Header -->
+            <div style="margin-bottom: 24px;">
+                <h3 style="font-size: 24px; font-weight: 800; color: #111827; margin: 0;">Create New Task</h3>
+                <p style="font-size: 13px; color: #9CA3AF; margin-top: 4px;">Fill out the details below to add a new item to your task manager.</p>
+            </div>
+
+            <!-- Form Inputs -->
+            <form id="task-form" style="display: flex; flex-direction: column; gap: 20px;">
+                <div>
+                    <label style="display: block; font-size: 11px; font-weight: 700; color: #4B5563; text-transform: uppercase; margin-bottom: 8px;">Task Name</label>
+                    <input 
+                        type="text" 
+                        id="task-name-input" 
+                        required 
+                        placeholder="e.g., Football Practice" 
+                        style="width: 100%; background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 14px; padding: 14px 16px; font-size: 14px; color: #111827; outline: none;"
+                    >
+                </div>
+
+                <div>
+                    <label style="display: block; font-size: 11px; font-weight: 700; color: #4B5563; text-transform: uppercase; margin-bottom: 8px;">Description (Optional)</label>
+                    <textarea 
+                        id="task-desc-input" 
+                        rows="3" 
+                        placeholder="Add details about this task..." 
+                        style="width: 100%; background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 14px; padding: 14px 16px; font-size: 14px; color: #111827; outline: none; resize: none;"
+                    ></textarea>
+                </div>
+
+                <div>
+                    <label style="display: block; font-size: 11px; font-weight: 700; color: #4B5563; text-transform: uppercase; margin-bottom: 8px;">Due Date</label>
+                    <input 
+                        type="date" 
+                        id="task-date-input" 
+                        required 
+                        style="width: 100%; background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 14px; padding: 14px 16px; font-size: 14px; color: #111827; outline: none;"
+                    >
+                </div>
+
+                <!-- Form Action Buttons -->
+                <div style="display: flex; gap: 15px; margin-top: 10px;">
+                    <button 
+                        type="button" 
+                        id="cancel-modal-btn" 
+                        style="width: 35%; padding: 14px; font-size: 12px; font-weight: 700; text-transform: uppercase; color: white; background: #1F2937; border: none; border-radius: 14px; cursor: pointer;"
+                    >
+                        Cancel
+                    </button>
+                    <button 
+                        type="submit" 
+                        style="width: 65%; padding: 14px; font-size: 12px; font-weight: 700; text-transform: uppercase; color: white; background: #2766db; border: none; border-radius: 14px; cursor: pointer;"
+                    >
+                        Submit Now
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="task.js"></script>
+</body>
+</html>
